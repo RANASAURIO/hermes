@@ -1,0 +1,21 @@
+# Se generan con build.py / build_apk.py
+dist/
+pwa/
+apk/
+build/
+hermes-app.zip
+android/build/
+android/assets/
+tools/bin/
+tests/node_modules/
+__pycache__/
+
+# La llave de firma y su contraseña nunca van al repositorio: guárdalas aparte
+keystore/
+*.jks
+*.keystore
+clave.txt
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

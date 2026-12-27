@@ -1,0 +1,15 @@
+Código fuente Java de las clases nativas que no se escribieron a mano en smali.
+
+Vault.java → android/smali/com/hermes/finanzas/Vault.smali
+  Llave AES-256 del Android Keystore. La app la usa como segunda capa sobre el PIN:
+  esa llave no se puede sacar del teléfono, así que una copia de los datos no sirve en otro equipo
+  (allí se entra con el código de recuperación).
+
+Para regenerar el smali después de cambiar Vault.java (Java 11 o más reciente):
+  1. javac --release 8 -cp <stubs o android.jar> -d out Vault.java
+  2. java -cp dalvik-dx-16.0.1.jar com.android.dx.command.Main --dex --min-sdk-version=24 --output=classes.dex out
+     (dalvik-dx está en Maven Central: com.jakewharton.android.repackaged:dalvik-dx)
+  3. zip fake.apk classes.dex  y  java -jar tools/bin/apktool.jar d -r -f -o dec fake.apk
+  4. copia dec/smali/com/hermes/finanzas/Vault.smali a android/smali/com/hermes/finanzas/
+Para compilar sin android.jar bastan dos clases vacías: android.security.keystore.KeyGenParameterSpec
+(con su Builder) y android.util.Base64.
